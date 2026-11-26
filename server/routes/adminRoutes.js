@@ -7,7 +7,7 @@ const Request = require('../models/Request');
 
 router.get('/dashboard', protect, authorize('admin'), async (req, res) => {
   try {
-    const [totalUsers, totalDonations, pendingRequests, completedDonations] = await Promise.all([
+    const [totalUsers, totalDonations, pendingRegistrations, completedDonations] = await Promise.all([
       User.countDocuments(),
       Donation.countDocuments(),
       User.countDocuments({ verificationStatus: 'PENDING' }),
@@ -18,7 +18,7 @@ router.get('/dashboard', protect, authorize('admin'), async (req, res) => {
       stats: {
         totalUsers,
         totalDonations,
-        pendingRequests,
+        pendingRegistrations,
         completedDonations,
       },
     });

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../services/api';
 
-const emptyStats = { totalUsers: 0, totalDonations: 0, pendingRequests: 0, completedDonations: 0 };
+const emptyStats = { totalUsers: 0, totalDonations: 0, pendingRegistrations: 0, completedDonations: 0 };
 
 function AdminDashboard() {
   const [stats, setStats] = useState(emptyStats);
@@ -11,8 +11,13 @@ function AdminDashboard() {
   const loadAdminData = async () => {
     try {
       const [dashboardResponse, usersResponse] = await Promise.all([api.get('/admin/dashboard'), api.get('/admin/users')]);
-      setStats(dashboardResponse.data.stats);
-      setUsers(usersResponse.data.users);
+      const loadedUsers = usersResponse.data.users;
+      setUsers(loadedUsers);
+      setStats({
+        ...dashboardResponse.data.stats,
+        pendingRegistrations: dashboardResponse.data.stats.pendingRegistrations
+          ?? loadedUsers.filter((user) => user.verificationStatus === 'PENDING').length,
+      });
     } catch (requestError) {
       setError(requestError.response?.data?.message || 'Could not load admin data.');
     }
@@ -40,7 +45,7 @@ function AdminDashboard() {
         <div className="dashboard-stat-grid">
           <div className="dashboard-stat"><span>Total users</span><strong>{stats.totalUsers}</strong></div>
           <div className="dashboard-stat"><span>Total donations</span><strong>{stats.totalDonations}</strong></div>
-          <div className="dashboard-stat"><span>Pending registrations</span><strong>{stats.pendingRequests}</strong></div>
+          <div className="dashboard-stat"><span>Pending registrations</span><strong>{stats.pendingRegistrations}</strong></div>
           <div className="dashboard-stat"><span>Completed donations</span><strong>{stats.completedDonations}</strong></div>
         </div>
         <div className="content-heading"><div><span className="kicker">Trust and safety</span><h2>User verification</h2></div><span className="muted-label">{users.length} accounts</span></div>

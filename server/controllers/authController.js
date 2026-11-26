@@ -63,7 +63,7 @@ exports.register = async (req, res) => {
           latitude || 0,
         ],
       },
-      verificationStatus: role === 'donor' ? 'VERIFIED' : 'PENDING',
+      verificationStatus: 'PENDING',
       isActive: true,
     });
 
