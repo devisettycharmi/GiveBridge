@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 
@@ -53,8 +54,8 @@ function ReceiverDashboard() {
             <h1>Welcome back, {user?.name || 'Receiver'}</h1>
             <p>Find useful support near {user?.city || 'your community'} and follow your next step with confidence.</p>
             <div className="dashboard-actions">
-              <a className="btn btn-primary" href="/donations">Browse donations</a>
-              <a className="btn btn-light" href="/how-it-works">How It Works</a>
+              <Link className="btn btn-primary" to="/donations">Browse donations</Link>
+              <Link className="btn btn-light" to="/how-it-works">How It Works</Link>
             </div>
           </div>
           <div className="dashboard-hero-aside receiver-aside"><strong>Looking for something specific?</strong><span>Browse verified listings and find support close to home.</span></div>
